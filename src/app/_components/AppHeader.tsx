@@ -3,16 +3,17 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styled from 'styled-components';
+import { selectFavoriteCount, selectFavoritesHydrated } from '@/features/favorites';
 import { Container } from '@/shared/ui/Container';
 import { ThemeToggle } from '@/shared/ui/ThemeToggle';
-
-const NAV_ITEMS = [
-  { href: '/', label: 'Lobby' },
-  { href: '/favorites', label: 'Favorites' },
-] as const;
+import { VisuallyHidden } from '@/shared/ui/VisuallyHidden';
+import { useAppSelector } from '@/store/hooks';
 
 export function AppHeader() {
   const pathname = usePathname();
+  const favoritesHydrated = useAppSelector(selectFavoritesHydrated);
+  const favoriteCount = useAppSelector(selectFavoriteCount);
+  const showCount = favoritesHydrated && favoriteCount > 0;
 
   return (
     <Bar>
@@ -22,11 +23,18 @@ export function AppHeader() {
           Game Lobby
         </Brand>
         <Nav aria-label="Main">
-          {NAV_ITEMS.map(({ href, label }) => (
-            <NavLink key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>
-              {label}
-            </NavLink>
-          ))}
+          <NavLink href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+            Lobby
+          </NavLink>
+          <NavLink href="/favorites" aria-current={pathname === '/favorites' ? 'page' : undefined}>
+            Favorites
+            {showCount ? (
+              <>
+                <Count aria-hidden="true">{favoriteCount}</Count>
+                <VisuallyHidden>, {favoriteCount} saved</VisuallyHidden>
+              </>
+            ) : null}
+          </NavLink>
         </Nav>
         <Actions>
           <ThemeToggle />
@@ -89,6 +97,7 @@ const Nav = styled.nav`
 const NavLink = styled(Link)`
   display: inline-flex;
   align-items: center;
+  gap: ${({ theme }) => theme.space.sm};
   min-height: ${({ theme }) => theme.sizes.touchTarget};
   padding: 0 ${({ theme }) => theme.space.md};
   border-radius: ${({ theme }) => theme.radii.pill};
@@ -104,6 +113,18 @@ const NavLink = styled(Link)`
     background: ${({ theme }) => theme.colors.surfaceMuted};
     color: ${({ theme }) => theme.colors.text};
   }
+`;
+
+const Count = styled.span`
+  display: inline-grid;
+  place-items: center;
+  min-width: ${({ theme }) => theme.space.xl};
+  padding: 0 ${({ theme }) => theme.space.xs};
+  border-radius: ${({ theme }) => theme.radii.pill};
+  background: ${({ theme }) => theme.colors.accent};
+  color: ${({ theme }) => theme.colors.onAccent};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  font-variant-numeric: tabular-nums;
 `;
 
 const Actions = styled.div`

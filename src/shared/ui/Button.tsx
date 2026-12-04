@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import styled, { css } from 'styled-components';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
@@ -34,9 +35,7 @@ const variants = {
   `,
 } as const;
 
-export const Button = styled.button.attrs<{ type?: 'button' | 'submit' | 'reset' }>(({ type }) => ({
-  type: type ?? 'button',
-}))<{ $variant?: ButtonVariant }>`
+const buttonStyles = css<{ $variant?: ButtonVariant }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -47,6 +46,7 @@ export const Button = styled.button.attrs<{ type?: 'button' | 'submit' | 'reset'
   border-radius: ${({ theme }) => theme.radii.md};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
   font-size: ${({ theme }) => theme.fontSizes.sm};
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color ${({ theme }) => theme.motion.fast} ${({ theme }) => theme.motion.easing},
@@ -58,6 +58,17 @@ export const Button = styled.button.attrs<{ type?: 'button' | 'submit' | 'reset'
   }
 
   ${({ $variant = 'secondary' }) => variants[$variant]}
+`;
+
+export const Button = styled.button.attrs<{ type?: 'button' | 'submit' | 'reset' }>(({ type }) => ({
+  type: type ?? 'button',
+}))<{ $variant?: ButtonVariant }>`
+  ${buttonStyles}
+`;
+
+/** Navigation that looks like a button — still a real link for semantics. */
+export const ButtonLink = styled(Link)<{ $variant?: ButtonVariant }>`
+  ${buttonStyles}
 `;
 
 export const IconButton = styled(Button)`

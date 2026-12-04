@@ -4,12 +4,15 @@ import {
   createListenerMiddleware,
   type TypedStartListening,
 } from '@reduxjs/toolkit';
-import { gamesApi } from '@/features/catalog/api/gamesApi';
+import { gamesApi } from '@/entities/game/api/gamesApi';
 import { filtersSlice } from '@/features/catalog/model/filtersSlice';
+import { favoritesSlice } from '@/features/favorites/model/favoritesSlice';
+import { registerFavoritesPersistence } from '@/features/favorites/model/persistence';
 
 const rootReducer = combineReducers({
   [gamesApi.reducerPath]: gamesApi.reducer,
   [filtersSlice.name]: filtersSlice.reducer,
+  [favoritesSlice.name]: favoritesSlice.reducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
@@ -27,6 +30,10 @@ export function makeStore(preloadedState?: Partial<RootState>) {
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware().prepend(listenerMiddleware.middleware).concat(gamesApi.middleware),
   });
+
+  registerFavoritesPersistence(
+    listenerMiddleware.startListening.withTypes<RootState, AppDispatch>(),
+  );
 
   return store;
 }

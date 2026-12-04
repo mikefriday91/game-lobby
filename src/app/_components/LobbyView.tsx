@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import styled from 'styled-components';
 import { GameGridSkeleton } from '@/entities/game/ui/GameGridSkeleton';
 import { Catalog } from '@/features/catalog';
+import { FavoriteButton } from '@/features/favorites';
 import { Container } from '@/shared/ui/Container';
 import { PageIntro } from './PageIntro';
 
@@ -14,7 +15,7 @@ export function LobbyView() {
         Slots, tables, live studios and quick arcade rounds from independent studios.
       </PageIntro>
       <Suspense fallback={<GameGridSkeleton />}>
-        <Catalog />
+        <Catalog CardAction={FavoriteButton} />
       </Suspense>
     </Page>
   );

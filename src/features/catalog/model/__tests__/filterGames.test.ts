@@ -1,6 +1,6 @@
 import { FIXTURE_GAMES } from '@/test/fixtures';
 import { makeStore } from '@/store/store';
-import { gamesApi } from '../../api/gamesApi';
+import { gamesApi } from '@/entities/game/api/gamesApi';
 import { filterAndSortGames } from '../filterGames';
 import {
   categoryChanged,
