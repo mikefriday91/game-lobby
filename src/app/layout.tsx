@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
+import { resolveSiteUrl } from '@/shared/config/siteUrl';
 import { colorModeScript } from '@/shared/theme/colorModeScript';
 import { modeTokens } from '@/shared/theme/tokens';
 import { AppHeader } from './_components/AppHeader';
@@ -19,7 +20,7 @@ const bodyFont = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  metadataBase: resolveSiteUrl(),
   title: {
     default: 'Game Lobby',
     template: '%s · Game Lobby',
