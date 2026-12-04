@@ -20,7 +20,6 @@ export function PageIntro({ title, children }: PageIntroProps) {
 const Wrapper = styled.div`
   display: grid;
   gap: ${({ theme }) => theme.space.sm};
-  padding-block: ${({ theme }) => theme.space.xxl} ${({ theme }) => theme.space.xl};
 `;
 
 const Title = styled.h1`

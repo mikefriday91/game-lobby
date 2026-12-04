@@ -18,7 +18,9 @@ export function registerFavoritesPersistence(startListening: AppStartListening):
   startListening({
     actionCreator: favoriteToggled,
     effect: (_action, api) => {
-      writeStorage(FAVORITES_STORAGE_KEY, api.getState().favorites.ids);
+      const { ids, hydrated } = api.getState().favorites;
+      // Writing before stored favorites are read would erase them.
+      if (hydrated) writeStorage(FAVORITES_STORAGE_KEY, ids);
     },
   });
 }

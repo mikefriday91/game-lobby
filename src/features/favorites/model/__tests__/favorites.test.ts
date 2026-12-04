@@ -30,10 +30,18 @@ describe('favoritesSlice', () => {
 });
 
 describe('favorites persistence and selectors', () => {
+  it('never writes before stored favorites have been read', () => {
+    window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(['stored']));
+    makeStore().dispatch(favoriteToggled('early-click'));
+
+    expect(window.localStorage.getItem(FAVORITES_STORAGE_KEY)).toBe(JSON.stringify(['stored']));
+  });
+
   beforeEach(() => window.localStorage.clear());
 
   it('writes favorites to localStorage whenever they are toggled', () => {
     const store = makeStore();
+    store.dispatch(favoritesHydrated([]));
     store.dispatch(favoriteToggled('neon-koi'));
     store.dispatch(favoriteToggled('rocket-crash'));
 
