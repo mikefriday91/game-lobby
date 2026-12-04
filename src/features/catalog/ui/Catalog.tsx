@@ -9,10 +9,10 @@ import { useGetGamesQuery } from '../api/gamesApi';
 import { useFiltersUrlSync } from '../hooks/useFiltersUrlSync';
 import { filtersReset } from '../model/filtersSlice';
 import { selectFilters, selectHasActiveFilters, selectVisibleGames } from '../model/selectors';
-import { CatalogSkeleton } from './CatalogSkeleton';
 import { FilterBar } from './FilterBar';
-import type { GameCardAction } from './GameCard';
-import { GameGrid } from './GameGrid';
+import type { GameCardAction } from '@/entities/game/ui/GameCard';
+import { GameGrid } from '@/entities/game/ui/GameGrid';
+import { GameGridSkeleton } from '@/entities/game/ui/GameGridSkeleton';
 
 interface CatalogProps {
   CardAction?: GameCardAction;
@@ -38,7 +38,7 @@ function CatalogResults({ CardAction }: CatalogProps) {
   const hasActiveFilters = useAppSelector(selectHasActiveFilters);
   const summaryRef = useRef<HTMLHeadingElement>(null);
 
-  if (isLoading) return <CatalogSkeleton />;
+  if (isLoading) return <GameGridSkeleton />;
 
   if (isError) {
     return (

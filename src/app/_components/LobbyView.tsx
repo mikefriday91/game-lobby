@@ -2,7 +2,8 @@
 
 import { Suspense } from 'react';
 import styled from 'styled-components';
-import { Catalog, CatalogSkeleton } from '@/features/catalog';
+import { GameGridSkeleton } from '@/entities/game/ui/GameGridSkeleton';
+import { Catalog } from '@/features/catalog';
 import { Container } from '@/shared/ui/Container';
 import { PageIntro } from './PageIntro';
 
@@ -12,7 +13,7 @@ export function LobbyView() {
       <PageIntro title="Find your next game">
         Slots, tables, live studios and quick arcade rounds from independent studios.
       </PageIntro>
-      <Suspense fallback={<CatalogSkeleton />}>
+      <Suspense fallback={<GameGridSkeleton />}>
         <Catalog />
       </Suspense>
     </Page>

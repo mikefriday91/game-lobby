@@ -8,7 +8,7 @@ import { gameGridLayout } from './gridLayout';
 
 const PLACEHOLDERS = Array.from({ length: GRID_PAGE_SIZE }, (_, index) => index);
 
-export function CatalogSkeleton() {
+export function GameGridSkeleton() {
   return (
     <div role="status">
       <VisuallyHidden>Loading games…</VisuallyHidden>

@@ -1,9 +1,9 @@
 'use client';
 
 import styled from 'styled-components';
-import type { Game } from '@/entities/game';
+import { useIncrementalList } from '@/shared/lib/useIncrementalList';
 import { Button } from '@/shared/ui/Button';
-import { useIncrementalList } from '../hooks/useIncrementalList';
+import type { Game } from '../model/types';
 import { GameCard, type GameCardAction } from './GameCard';
 import { gameGridLayout } from './gridLayout';
 

@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { memo, type ComponentType } from 'react';
 import styled from 'styled-components';
-import { CATEGORY_LABELS, type Game } from '@/entities/game';
-import { CoverTitle, GameCover } from '@/entities/game/ui/GameCover';
+import { CATEGORY_LABELS, type Game } from '../model/types';
+import { CoverTitle, GameCover } from './GameCover';
 import { Badge } from '@/shared/ui/Badge';
 
 export type GameCardAction = ComponentType<{ game: Game }>;
