@@ -2,6 +2,8 @@
 
 A game catalog for a fictional gaming platform: browse 60 made-up titles, filter and search them, keep favorites, and level up a small player profile as you explore. It is a portfolio project, so it is small in scope and built with production habits: typed end to end, accessible, tested, and with no style flash on load.
 
+**Live demo:** [game-lobby-one.vercel.app](https://game-lobby-one.vercel.app)
+
 ![Game Lobby in the dark theme: player progress panel, filters and the game grid](docs/screenshot.png)
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript (strict) · styled-components 6 with SSR · Redux Toolkit + RTK Query · Jest + React Testing Library · ESLint + Prettier
