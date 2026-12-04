@@ -143,6 +143,9 @@ export const sizes = {
   cardMinTablet: '180px',
   cardMinDesktop: '210px',
   sidebar: '320px',
+  cardIntrinsicHeight: '340px',
+  coverAspect: '4 / 5',
+  coverAspectHero: '16 / 10',
 } as const;
 
 export const zIndices = {
@@ -154,5 +157,6 @@ export const motion = {
   fast: '120ms',
   base: '200ms',
   slow: '360ms',
+  shimmer: '1400ms',
   easing: 'cubic-bezier(0.2, 0, 0, 1)',
 } as const;

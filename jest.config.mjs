@@ -4,7 +4,7 @@ const createJestConfig = nextJest({ dir: './' });
 
 /** @type {import('jest').Config} */
 const config = {
-  testEnvironment: 'jsdom',
+  testEnvironment: '<rootDir>/src/test/jsdomWithFetch.environment.mjs',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
     '^server-only$': '<rootDir>/src/test/emptyModule.ts',
