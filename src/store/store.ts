@@ -5,9 +5,11 @@ import {
   type TypedStartListening,
 } from '@reduxjs/toolkit';
 import { gamesApi } from '@/features/catalog/api/gamesApi';
+import { filtersSlice } from '@/features/catalog/model/filtersSlice';
 
 const rootReducer = combineReducers({
   [gamesApi.reducerPath]: gamesApi.reducer,
+  [filtersSlice.name]: filtersSlice.reducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

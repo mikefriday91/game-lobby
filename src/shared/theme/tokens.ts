@@ -143,6 +143,7 @@ export const sizes = {
   cardMinTablet: '180px',
   cardMinDesktop: '210px',
   sidebar: '320px',
+  selectMin: '180px',
   cardIntrinsicHeight: '340px',
   coverAspect: '4 / 5',
   coverAspectHero: '16 / 10',
