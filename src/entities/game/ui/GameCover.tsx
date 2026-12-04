@@ -35,11 +35,17 @@ export function GameCover({ game, size = 'card', children }: GameCoverProps) {
 export const CoverTitle = styled.h3<{ $size?: CoverSize }>`
   font-family: ${({ theme }) => theme.fonts.display};
   font-size: ${({ theme, $size }) =>
-    $size === 'hero' ? theme.fontSizes.display : theme.fontSizes.xl};
+    $size === 'hero' ? theme.fontSizes.display : theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.heavy};
   line-height: ${({ theme }) => theme.lineHeights.tight};
   letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
+
+  ${({ theme }) => theme.media.md} {
+    font-size: ${({ theme, $size }) =>
+      $size === 'hero' ? theme.fontSizes.display : theme.fontSizes.xl};
+  }
 `;
 
 const WHITE_TINT = 'rgb(255 255 255 / 0.1)';

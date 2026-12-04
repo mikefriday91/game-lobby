@@ -41,6 +41,12 @@ export const GlobalStyle = createGlobalStyle`
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Keeps focused or scrolled-to elements clear of the sticky header. */
+    scroll-padding-top: ${({ theme }) => theme.sizes.headerOffset};
+
+    ${({ theme }) => theme.media.md} {
+      scroll-padding-top: ${({ theme }) => theme.sizes.headerOffsetDesktop};
+    }
   }
 
   body {

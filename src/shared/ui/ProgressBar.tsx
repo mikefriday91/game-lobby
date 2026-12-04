@@ -35,7 +35,7 @@ const Track = styled.div<{ $size: 'sm' | 'md' }>`
   overflow: hidden;
   height: ${({ theme, $size }) => ($size === 'sm' ? theme.space.xs : theme.sizes.progressTrack)};
   border-radius: ${({ theme }) => theme.radii.pill};
-  background: ${({ theme }) => theme.colors.surfaceMuted};
+  background: ${({ theme }) => theme.colors.border};
 `;
 
 const Fill = styled.div`

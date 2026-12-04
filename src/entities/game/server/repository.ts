@@ -17,3 +17,11 @@ export function getAllGames(): readonly Game[] {
 export function getGameById(id: string): Game | undefined {
   return gamesById.get(id);
 }
+
+/** Other games from the same category, most popular first. */
+export function getRelatedGames(game: Game, limit: number): Game[] {
+  return games
+    .filter((candidate) => candidate.category === game.category && candidate.id !== game.id)
+    .sort((a, b) => b.popularity - a.popularity)
+    .slice(0, limit);
+}
